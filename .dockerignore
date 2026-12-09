@@ -1,0 +1,17 @@
+node_modules
+dist
+dist-ssr
+.git
+.github
+.vscode
+.idea
+.DS_Store
+coverage
+logs
+*.log
+*.local
+**/.env
+**/.env.*
+**/.npmrc
+**/*.pem
+**/*.key
