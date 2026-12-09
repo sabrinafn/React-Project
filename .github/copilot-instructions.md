@@ -22,12 +22,14 @@
   public interfaces; tests should survive internal refactoring when behavior
   remains unchanged.
 - Use Vitest and React Testing Library for unit tests in `tests/unit/`, without
-  Selenium.
-- Use Selenium for functional tests in `tests/functional/`, exercising
+  Cypress.
+- Use Cypress for functional tests in `tests/functional/`, exercising
   user-visible flows, interactions, and observable outcomes rather than
-  implementation details. Selenium is only for functional tests.
+  implementation details. Cypress is only for functional tests.
 - Run the relevant unit and functional tests after changes and the full unit
   and functional test suites before proposing a PR. Do not claim tests passed
   if they were not run; explicitly report missing test tooling or other blockers.
-- Before proposing a PR, run `npx tsc --noEmit`, `npm run lint`, and
-  `npm run build`. Update documentation when behavior or setup changes.
+- Follow the repository's Prettier configuration.
+- Before proposing a PR, run `npm run format:check`, `npx tsc --noEmit`,
+  `npm run typecheck:tests`, `npm run lint`, and `npm run build`. Update
+  documentation when behavior or setup changes.

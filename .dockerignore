@@ -1,6 +1,9 @@
 node_modules
 dist
 dist-ssr
+tests
+vitest.config.ts
+cypress.config.ts
 .git
 .github
 .vscode

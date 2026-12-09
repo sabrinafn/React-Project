@@ -1,0 +1,6 @@
+dist/
+dist-ssr/
+coverage/
+tests/functional/screenshots/
+tests/functional/downloads/
+package-lock.json

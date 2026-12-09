@@ -26,8 +26,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Install Cypress binary
+        run: npx cypress install
+
       - name: Type-check
         run: npx tsc --noEmit
+
+      - name: Type-check tests
+        run: npm run typecheck:tests
 
       - name: Lint
         run: npm run lint
@@ -35,27 +41,16 @@ jobs:
       - name: Unit tests
         run: npm run test:unit
 
-      - name: Set up Chrome for functional tests
-        id: chrome
-        uses: browser-actions/setup-chrome@v2
-        with:
-          chrome-version: stable
-          install-dependencies: true
-          install-chromedriver: true
-
       - name: Functional tests
         id: functional
-        env:
-          SE_BROWSER_PATH: ${{ steps.chrome.outputs.chrome-path }}
-          SE_AVOID_STATS: 'true'
         run: npm run test:functional
 
-      - name: Upload ChromeDriver log on functional test failure
+      - name: Upload Cypress screenshots on functional test failure
         if: failure() && steps.functional.outcome == 'failure'
         uses: actions/upload-artifact@v4
         with:
-          name: chromedriver-log
-          path: chromedriver.log
+          name: cypress-screenshots
+          path: tests/functional/screenshots
           retention-days: 7
           if-no-files-found: warn
 
