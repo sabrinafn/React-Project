@@ -18,9 +18,15 @@ test('increments the counter in the browser', async () => {
     const options = new chrome.Options()
     options.addArguments('--headless=new')
 
+    const service = new chrome.ServiceBuilder()
+      .enableVerboseLogging()
+      .enableChromeLogging()
+      .loggingTo('chromedriver.log')
+
     const driver = await new Builder()
       .forBrowser('chrome')
       .setChromeOptions(options)
+      .setChromeService(service)
       .build()
 
     try {

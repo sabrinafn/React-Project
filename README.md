@@ -169,6 +169,12 @@ PRs targeting `main`, installing stable Chrome and its matching ChromeDriver for
 the functional tests. The container smoke checks are separate from the Selenium
 functional suite.
 
+Functional tests write verbose ChromeDriver diagnostics, including Chrome output,
+to `chromedriver.log` in the repository root. This file is ignored by Git. When
+functional tests fail in CI, download the `chromedriver-log` artifact from the
+workflow run's summary page; it is retained for seven days. If the driver fails
+before creating a log, the upload step reports a warning.
+
 ## Git workflow for two developers
 
 1. Link each focused change to a GitHub issue.

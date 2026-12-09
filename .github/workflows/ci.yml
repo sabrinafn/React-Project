@@ -44,10 +44,20 @@ jobs:
           install-chromedriver: true
 
       - name: Functional tests
+        id: functional
         env:
           SE_BROWSER_PATH: ${{ steps.chrome.outputs.chrome-path }}
           SE_AVOID_STATS: 'true'
         run: npm run test:functional
+
+      - name: Upload ChromeDriver log on functional test failure
+        if: failure() && steps.functional.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: chromedriver-log
+          path: chromedriver.log
+          retention-days: 7
+          if-no-files-found: warn
 
       - name: Build
         run: npm run build
